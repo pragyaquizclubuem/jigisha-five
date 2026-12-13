@@ -22,7 +22,7 @@ export const quizData = [
     image: "/images/hposter/hit-the-homerun.avif",
     tags: ["U-25", "Sports", "Offline"],
     description: "From iconic moments to legendary players, test your knowledge across cricket, football, Olympics, and beyond. Whether you play, cheer, or analyze - if sports excites you, this quiz is your arena!",
-    link: "/events/HTH",
+    link: "/events/hth",
   },
   {
     id: "convergence",
@@ -46,7 +46,7 @@ export const quizData = [
     image: "/images/hposter/fnb.avif",
     tags: ["U-25", "MELA", "Online"],
     description: "Lights, camera, action! Bring your A-game online for Friday Night Blockbuster, the ultimate MELA (Music, Entertainment, Literature, Arts) quiz. Compete on Unstop and claim the crown.",
-    link: "/events/FNB",
+    link: "/events/fnb",
   },
   {
     id: "pragya-6th-sense",
