@@ -68,7 +68,7 @@ export default function TheStory() {
                   the official quiz club of the University of Engineering and Management, Kolkata, built on a rich legacy of curiosity, knowledge, and a strong quizzing culture. For years, the club was nurtured and run by generations of dedicated alumni, whose passion and contributions laid the foundation for the community it is today. In 2022, this legacy took a new form with the birth of Jigisha, the annual quiz festival of UEM Kolkata.
                 </p>
                 <p>
-                  What began as a humble initiative soon grew into a highly anticipated event on the quizzing calendar, bringing together thousands of participants from schools and colleges across the state. With diverse formats ranging from general knowledge to pop culture, sports, technology, and specialised themes, Jigisha continues to carry forward Pragya's spirit while creating its own legacy for generations of quizzers to come.
+                  What began as a humble initiative soon grew into a highly anticipated event on the quizzing calendar, bringing together thousands of participants from schools and colleges across the state. With diverse formats ranging from general knowledge to pop culture, sports, technology, and specialised themes, Jigisha continues to carry forward Pragya&apos;s spirit while creating its own legacy for generations of quizzers to come.
                 </p>
               </div>
             </div>

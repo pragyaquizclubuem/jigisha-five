@@ -91,6 +91,16 @@ const CustomHeader = ({
 
 const classes = ['VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
 
+const Loader = () => (
+  <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 animate-fade-in">
+    <div className="bg-white border-2 border-[#252525] rounded-[24px] p-8 flex flex-col items-center shadow-[8px_8px_0_0_#252525]">
+      <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#72388f] mb-4"></div>
+      <p className="text-gray-700 font-bold uppercase tracking-wider text-sm">Creating registration...</p>
+      <p className="text-gray-500 text-xs mt-1 font-semibold uppercase">Please wait a moment</p>
+    </div>
+  </div>
+);
+
 export default function AdminCentralRegistration() {
   const [formData, setFormData] = useState({
     studentName: '',
@@ -298,16 +308,6 @@ export default function AdminCentralRegistration() {
       toast.error('An unexpected error occurred.');
     }
   };
-
-  const Loader = () => (
-    <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 animate-fade-in">
-      <div className="bg-white border-2 border-[#252525] rounded-[24px] p-8 flex flex-col items-center shadow-[8px_8px_0_0_#252525]">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#72388f] mb-4"></div>
-        <p className="text-gray-700 font-bold uppercase tracking-wider text-sm">Creating registration...</p>
-        <p className="text-gray-500 text-xs mt-1 font-semibold uppercase">Please wait a moment</p>
-      </div>
-    </div>
-  );
 
   return (
     <>

@@ -38,10 +38,6 @@ export default function AdminStats() {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
 
-  useEffect(() => {
-    fetchStats();
-  }, []);
-
   const fetchStats = async (isRefresh = false) => {
     if (isRefresh) {
       setRefreshing(true);
@@ -60,6 +56,10 @@ export default function AdminStats() {
       setRefreshing(false);
     }
   };
+
+  useEffect(() => {
+    fetchStats();
+  }, [fetchStats]);
 
   const handleRefresh = () => {
     fetchStats(true);

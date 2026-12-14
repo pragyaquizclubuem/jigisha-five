@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import Link from "next/link";
 import { UEMLogo, PragyaLogo, IEMLogo } from "@/components/icons/Icons";
 import { navigationData } from "@/constants/NavigationData";
 import MobileNavigation from "./MobileNavigation";
@@ -59,12 +60,12 @@ export default function Navbar() {
   if (isJanaOjana && !showNavbarOverride) {
     return (
       <div className="fixed top-5 left-6 right-6 z-50 flex items-center justify-between pointer-events-none">
-        <a
+        <Link
           href="/"
           className="pointer-events-auto flex items-center gap-1 font-roboto-condensed font-bold uppercase text-xs sm:text-sm text-black border-2 border-black bg-white rounded-full px-4 py-1.5 hover:bg-[#FFEDE0] transition-colors shadow-[4px_4px_0_0_#000]"
         >
           ← Back to Website
-        </a>
+        </Link>
         
         <button
           onClick={() => setShowNavbarOverride(true)}
