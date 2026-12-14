@@ -29,8 +29,8 @@ export const eventData: EventDetail[] = [
       "It is mandatory to bring a government ID card on the day of the quiz event."
     ],
     tags: ["School Quiz", "General"],
-    date: "August 08, 2026",
-    timeRange: "10:00 AM - 03:00 PM",
+    date: "January 08, 2027",
+    timeRange: "09:00 AM - 03:00 PM",
     teamSize: "Solo / Team of two",
     mode: "Offline Mode",
     quizMasters: ["Anadir", "Piyush", "Ritam"],
@@ -50,18 +50,18 @@ export const eventData: EventDetail[] = [
       "It is mandatory to bring a government ID card on the day of the quiz event."
     ],
     tags: ["U-25 Quiz", "MELA"],
-    date: "Prelims: August 15 & Finals: August 28, 2026",
+    date: "Prelims: January 2 & Finals: January 8, 2027",
     timeRange: "Prelims: 06:00 PM & Finals: 07:30 PM",
     teamSize: "Solo",
     mode: "Online Mode",
-    quizMasters: ["Supriyo", "Santi", "Aniket"],
+    quizMasters: ["Supriyo", "Santi", "Aniket", "Shayak"],
     contacts: [
       { name: "Santi", phone: "+917001478230" },
       { name: "Supriyo", phone: "+919749967441" }
     ],
     bannerImg: "/images/posters/fnb.avif",
     phoneImg: "/images/posters/fnb.avif",
-    registerUrl: "https://fnb.pragya.club"
+    registerUrl: "https://rallyo.arbitrat.org/fests/cmxe4i8d20001nyf4w74l58jv"
   },
   {
     id: "HTH",
@@ -71,18 +71,18 @@ export const eventData: EventDetail[] = [
       "It is mandatory to bring a government ID card on the day of the quiz event."
     ],
     tags: ["U-25 Quiz", "Sports"],
-    date: "August 29, 2026",
-    timeRange: "10:00 AM - 01:00 PM",
+    date: "January 9, 2027",
+    timeRange: "09:00 AM - 12:00 PM",
     teamSize: "Solo / Team of two",
     mode: "Offline Mode",
-    quizMasters: ["Ayush", "Dipanjan", "Siddhartha", "Soham"],
+    quizMasters: ["Abhishek", "Dipanjan", "Siddhartha", "Soham"],
     contacts: [
       { name: "Surajit", phone: "+917718344674" },
       { name: "Devi Prasad", phone: "+918210447474" }
     ],
     bannerImg: "/images/posters/hit-the-homerun.avif",
     phoneImg: "/images/posters/hit-the-homerun.avif",
-    registerUrl: "https://unstop.com/o/23Jigisha5"
+    registerUrl: "https://rallyo.arbitrat.org/fests/cmxe4i8d20001nyf4w74l58jv"
   },
   {
     id: "convergence",
@@ -92,8 +92,8 @@ export const eventData: EventDetail[] = [
       "It is mandatory to bring a government ID card on the day of the quiz event."
     ],
     tags: ["U-25 Quiz", "Biz-Tech"],
-    date: "August 29, 2026",
-    timeRange: "1:30 PM - 4:00 PM",
+    date: "January 9, 2027",
+    timeRange: "12:30 PM - 3:30 PM",
     teamSize: "Solo / Team of two",
     mode: "Offline Mode",
     quizMasters: ["Mahargha", "Barshan", "Arunava"],
@@ -103,7 +103,7 @@ export const eventData: EventDetail[] = [
     ],
     bannerImg: "/images/posters/convergence.avif",
     phoneImg: "/images/posters/convergence.avif",
-    registerUrl: "https://unstop.com/o/23Jigisha5"
+    registerUrl: "https://rallyo.arbitrat.org/fests/cmxe4i8d20001nyf4w74l58jv"
   },
   {
     id: "fandomania",
@@ -113,18 +113,18 @@ export const eventData: EventDetail[] = [
       "It is mandatory to bring a government ID card on the day of the quiz event."
     ],
     tags: ["U-25 Quiz", "Fandom"],
-    date: "August 30, 2026",
-    timeRange: "10:00 AM - 01:00 PM",
+    date: "January 10, 2027",
+    timeRange: "09:00 AM - 12:00 PM",
     teamSize: "Solo / Team of two",
     mode: "Offline Mode",
-    quizMasters: ["Drisana", "Hamza", "Sneha", "Argha"],
+    quizMasters: ["Drisana", "Subhadeep", "Sneha", "Argha"],
     contacts: [
-      { name: "Hamza", phone: "+919831324865" },
+      { name: "Subhadeep", phone: "+916291642437" },
       { name: "Sneha", phone: "+917878396475" }
     ],
     bannerImg: "/images/posters/fandomania.avif",
     phoneImg: "/images/posters/fandomania.avif",
-    registerUrl: "https://unstop.com/o/23Jigisha5"
+    registerUrl: "https://rallyo.arbitrat.org/fests/cmxe4i8d20001nyf4w74l58jv"
   },
   {
     id: "p6",
@@ -134,17 +134,17 @@ export const eventData: EventDetail[] = [
       "It is mandatory to bring a government ID card on the day of the quiz event."
     ],
     tags: ["Open General Quiz"],
-    date: "August 30, 2026",
-    timeRange: "01:30 PM - 4:30 PM",
+    date: "January 10, 2027",
+    timeRange: "01:00 PM - 4:00 PM",
     teamSize: "Solo / Team of two",
     mode: "Offline Mode",
-    quizMasters: ["Sabhyasachi", "Shayak", "Arnab", "Indrojeet"],
+    quizMasters: ["Sabyasachi", "Shayak", "Arnab", "Indrojeet"],
     contacts: [
       { name: "Subhadeep", phone: "+916291642437" },
       { name: "Mahulee", phone: "+919674623159" }
     ],
     bannerImg: "/images/posters/p6.avif",
     phoneImg: "/images/posters/p6.avif",
-    registerUrl: "https://unstop.com/o/23Jigisha5"
+    registerUrl: "https://rallyo.arbitrat.org/fests/cmxe4i8d20001nyf4w74l58jv"
   }
 ];

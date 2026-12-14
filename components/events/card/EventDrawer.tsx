@@ -159,26 +159,14 @@ export default function EventDrawer({ event, onClose }: EventDrawerProps) {
             <ShareButton title={event.title} text={event.description} url={eventUrl} />
             <CalendarButton event={event} />
             {event.bannerImg && (
-              event.id === "jana ojana" ? (
-                <a href={event.bannerImg} download className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold uppercase tracking-widest text-[#252525] bg-[#D7ABFF] rounded-full border-2 border-[#252525] hover:-translate-y-0.5 hover:shadow-[2px_2px_0_0_#252525] transition-all">
-                  Download Poster
-                </a>
-              ) : (
-                <div className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold uppercase tracking-widest text-gray-500 bg-gray-200 rounded-full border-2 border-[#252525] opacity-60 cursor-not-allowed select-none">
-                  Download Poster
-                </div>
-              )
+              <a href={event.bannerImg} download className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold uppercase tracking-widest text-[#252525] bg-[#D7ABFF] rounded-full border-2 border-[#252525] hover:-translate-y-0.5 hover:shadow-[2px_2px_0_0_#252525] transition-all">
+                Download Poster
+              </a>
             )}
-            {event.id === "jana ojana" ? (
-              event.registerUrl && (
-                <Link href={event.registerUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[#FFEDE0] bg-[#513081] rounded-full border-2 border-[#252525] hover:-translate-y-0.5 hover:shadow-[2px_2px_0_0_#252525] transition-all">
-                  Register with Rallyo
-                </Link>
-              )
-            ) : (
-              <div className="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-gray-500 bg-gray-200 rounded-full border-2 border-[#252525] opacity-60 cursor-not-allowed select-none">
-                Coming Soon.........
-              </div>
+            {event.registerUrl && (
+              <Link href={event.registerUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[#FFEDE0] bg-[#513081] rounded-full border-2 border-[#252525] hover:-translate-y-0.5 hover:shadow-[2px_2px_0_0_#252525] transition-all">
+                {event.id === "jana ojana" ? "Register" : "Register with Rallyo"}
+              </Link>
             )}
           </div>
 
