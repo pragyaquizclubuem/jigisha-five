@@ -2,8 +2,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ArrowRightIcon as ArrowTwenty } from '@/components/icons/Icons';
 import socialMediaData from '@/constants/socialMediaData';
+import SectionWrapper from '@/components/wrappers/SectionWrapper';
 
-import { WhatsAppIcon, MessengerIcon, InstagramIcon } from '@/components/icons/Icons';
+import { WhatsAppIcon, MessengerIcon, InstagramIcon, HandDrawnSparkle } from '@/components/icons/Icons';
 
 const ContactFormArea = () => {
     const [contactMethod, setContactMethod] = useState<'chat' | 'email'>('chat');
@@ -253,27 +254,30 @@ const ContactFormArea = () => {
     const activeCountry = countries.find(c => c.code === formData.countryCode) || countries[0];
 
     return (
-        <div className="w-full">
+        <SectionWrapper id="start-chat-section" className="pt-8 pb-20 md:pt-12 md:pb-24">
             {/* Component Tab Toggle */}
-            <div id="start-chat-section" className="max-w-[1230px] mx-auto px-4 pt-24 pb-12 text-center">
-                <span className="block mb-4 text-sm uppercase tracking-[2px] text-black/60 font-bold">
-                    Get in touch
+            <div className="pb-12 text-center max-w-2xl mx-auto">
+                <span className="inline-block mb-3 font-roboto-condensed text-xs sm:text-sm uppercase tracking-[0.2em] text-[#513081] font-bold bg-[#EADDFF] px-4 py-1.5 rounded-full border-2 border-black shadow-[3px_3px_0_0_#000]">
+                    Drop Us a Message
                 </span>
-                <h4 className="mb-8 text-3xl md:text-4xl font-bold text-[#111013] font-space">
+                <h2 className="mb-3 font-roboto-condensed text-3xl md:text-5xl font-bold uppercase tracking-tight text-[#111013]">
                     Choose Your Contact Method
-                </h4>
+                </h2>
+                <p className="mb-8 text-sm sm:text-base font-medium text-[#252525]/80">
+                    Have something to ask or discuss? Fill out the contact form, and our team will get back to you shortly.
+                </p>
                 <div className="inline-flex p-2 bg-white rounded-full border-2 border-black shadow-[4px_4px_0_0_#000]">
                     <button
                         type="button"
                         onClick={() => setContactMethod('chat')}
-                        className={`px-8 py-3 rounded-full text-sm md:text-base font-bold transition-all ${contactMethod === 'chat' ? 'bg-[#F4D21F] text-black border-2 border-black shadow-[2px_2px_0_0_#000]' : 'bg-transparent text-black/70 hover:text-black border-2 border-transparent'}`}
+                        className={`px-6 sm:px-8 py-3 rounded-full text-sm md:text-base font-bold transition-all cursor-pointer ${contactMethod === 'chat' ? 'bg-[#F4D21F] text-black border-2 border-black shadow-[2px_2px_0_0_#000]' : 'bg-transparent text-black/70 hover:text-black border-2 border-transparent'}`}
                     >
                         Instant Chat
                     </button>
                     <button
                         type="button"
                         onClick={() => setContactMethod('email')}
-                        className={`px-8 py-3 rounded-full text-sm md:text-base font-bold transition-all ${contactMethod === 'email' ? 'bg-[#F4D21F] text-black border-2 border-black shadow-[2px_2px_0_0_#000]' : 'bg-transparent text-black/70 hover:text-black border-2 border-transparent'}`}
+                        className={`px-6 sm:px-8 py-3 rounded-full text-sm md:text-base font-bold transition-all cursor-pointer ${contactMethod === 'email' ? 'bg-[#F4D21F] text-black border-2 border-black shadow-[2px_2px_0_0_#000]' : 'bg-transparent text-black/70 hover:text-black border-2 border-transparent'}`}
                     >
                         Send Email Form
                     </button>
@@ -281,27 +285,30 @@ const ContactFormArea = () => {
             </div>
 
             {/* Consolidated Symmetrical Form Layout */}
-            <div className="pb-32">
-                <div className="max-w-[1230px] mx-auto px-4">
-                    <div className="flex flex-col lg:flex-row gap-16 lg:gap-12">
+            <div>
+                <div>
+                    <div className="flex flex-col lg:flex-row gap-12 lg:gap-12">
                         {/* Dynamic Heading Left Side */}
                         <div className="w-full lg:w-[45%]">
-                            <div className="mb-12 text-center lg:text-left hidden md:flex">
+                            <div className="mb-8 text-center lg:text-left hidden md:flex flex-col">
                                 <div className="flex items-center justify-center lg:justify-start gap-4 mb-4">
-                                    <span className="text-sm font-bold uppercase tracking-[2px] text-black/60">
-                                        {contactMethod === 'chat' ? 'Instant Chat' : 'Contact Us'}
+                                    <span className="font-roboto-condensed text-sm font-bold uppercase tracking-[2px] text-[#513081]">
+                                        {contactMethod === 'chat' ? 'Instant Chat' : 'Email Enquiry'}
                                     </span>
                                     <div className="text-black">
                                         <ArrowTwenty className="w-6 h-6" />
                                     </div>
                                 </div>
-                                <h3 className="text-5xl md:text-6xl font-black text-black leading-tight tracking-tight">
+                                <h3 className="font-roboto-condensed text-5xl md:text-6xl font-bold uppercase text-[#252525] leading-[1.05] tracking-tight mb-5">
                                     {contactMethod === 'chat' ? (
-                                        <>Start chatting <br /> in one click <br /> with me!</>
+                                        <>Start chatting <br /> in one click <br /> <span className="text-[#513081]">with us!</span></>
                                     ) : (
-                                        <>Let's make <br /> your brand <br /> brilliant!</>
+                                        <>Drop us a <br /> message <br /> <span className="text-[#513081]">anytime!</span></>
                                     )}
                                 </h3>
+                                <p className="text-base font-medium text-[#252525]/80 max-w-md mx-auto lg:mx-0">
+                                    Have something to ask or discuss? Fill out the contact form, and our team will get back to you shortly.
+                                </p>
                             </div>
                         </div>
 
@@ -480,7 +487,7 @@ const ContactFormArea = () => {
                                                         /* Active state: 4 dynamic brand send buttons */
                                                         <div className="flex flex-wrap gap-4">
                                                             {Object.entries(socialLinks).map(([key, item]) => {
-                                                                const structuredMessage = `Hello Barshan!\nName: ${formData.name.trim()}\nEmail: ${formData.email.trim()}\nPhone: ${formData.countryCode} ${formData.phone.trim()}\n\nMessage:\n${formData.message.trim()}`;
+                                                                const structuredMessage = `Hello Team JIGISHA 5.0!\nName: ${formData.name.trim()}\nEmail: ${formData.email.trim()}\nPhone: ${formData.countryCode} ${formData.phone.trim()}\n\nMessage:\n${formData.message.trim()}`;
                                                                 const url = item.prefilledUrl(structuredMessage);
 
                                                                 return (
@@ -515,7 +522,19 @@ const ContactFormArea = () => {
                     </div>
                 </div>
             </div>
-        </div>
+
+            {/* Closing Tagline Banner */}
+            <div className="mt-16 text-center">
+                <div className="inline-flex items-center gap-3 bg-[#513081] text-white px-6 sm:px-8 py-4 rounded-2xl border-4 border-black shadow-[6px_6px_0_0_#F4D21F]">
+                    <HandDrawnSparkle className="w-5 h-5 text-[#F4D21F] shrink-0" />
+                    <p className="font-roboto-condensed text-lg sm:text-2xl font-bold uppercase tracking-wide">
+                        Stay Curious. Keep Questioning. See You at{" "}
+                        <span className="text-[#F4D21F]">JIGISHA 5.0!</span>
+                    </p>
+                    <HandDrawnSparkle className="w-5 h-5 text-[#F4D21F] shrink-0" />
+                </div>
+            </div>
+        </SectionWrapper>
     );
 };
 
