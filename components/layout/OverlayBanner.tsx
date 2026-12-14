@@ -122,11 +122,11 @@ export default function OverlayBanner() {
             </div>
           ) : (
             <Image 
-              src="/images/Pragya_Team.avif"
+              src="/images/overlay.avif"
               alt="No On-Spot Registration"
               fill
               sizes="(max-width: 1024px) 100vw, 1024px"
-              className="object-cover
+              className="object-contain
               pointer-events-none"
               priority
               onError={() => setImageFailed(true)}
