@@ -22,7 +22,7 @@ export interface EventDetail {
 
 export const eventData: EventDetail[] = [
   {
-    id: "jana ojana",
+    id: "jana-ojana",
     title: "Jana Ojana",
     description: "Jana Ojana is the most prestigious school general quiz at Jigisha, where every question rewards curiosity and every answer brings you closer to glory. Covering every genre imaginable, it is the ultimate stage for school quizzers to challenge themselves and stand out.",
     rules: [
@@ -43,7 +43,7 @@ export const eventData: EventDetail[] = [
     registerUrl: "https://janaojana.pragya.club"
   },
   {
-    id: "FNB",
+    id: "fnb",
     title: "Friday Night Blockbusters",
     description: "Friday Night Blockbuster is Jigisha's MELA Quiz, bringing together the best of music, entertainment, literature, and the arts in one unforgettable contest. Every question celebrates culture, every round tests your perspective, and every answer brings you closer to victory..",
     rules: [
@@ -61,10 +61,10 @@ export const eventData: EventDetail[] = [
     ],
     bannerImg: "/images/posters/fnb.avif",
     phoneImg: "/images/posters/fnb.avif",
-    registerUrl: "https://rallyo.arbitrat.org/fests/cmxe4i8d20001nyf4w74l58jv"
+    registerUrl: "https://unstop.com/p/friday-night-blockbuster-online-mela-quiz-duplicate-university-of-engineering-and-management-uem-kolkata-1863472"
   },
   {
-    id: "HTH",
+    id: "hth",
     title: "Hit The Homerun",
     description: "Hit the Home Run is Jigisha's Sports Quiz. Where Messi finds Ronaldo, Kohli trusts Dhoni, Jordan challenges LeBron, Federer serves to Nadal, Djokovic returns it, Hamilton races Verstappen, and Bolt is already celebrating. If you didn't need an explanation for any of that, this quiz was made for you.",
     rules: [

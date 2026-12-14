@@ -8,7 +8,7 @@ export default function HomeHero() {
   return (
     <>
       {/* Full-screen full-bleed landing page solid block section */}
-      <section 
+      <section
         className="
           w-full relative overflow-hidden bg-[#0C0020] border-b-2 border-black 
           flex flex-col items-center justify-center px-6 py-16
@@ -18,19 +18,19 @@ export default function HomeHero() {
         {/* Background Images for Responsive Art Direction 16:9 */}
         <div className="absolute inset-0 z-0">
           {/* Desktop & Tablet Image */}
-          <Image 
-            src="/images/Pragya_Team.avif" 
-            alt="Jigisha Hero Desktop" 
-            fill 
+          <Image
+            src="/images/jigisha-hero.avif"
+            alt="Jigisha Hero Desktop"
+            fill
             sizes="(max-width: 639px) 0vw, 100vw"
             className="hidden sm:block object-cover opacity-50"
             priority
           />
           {/* Mobile Image 9:16 (Temporarily using desktop image until jigisha-mobile.avif is available) */}
-          <Image 
-            src="/dummycover.avif" 
-            alt="Jigisha Hero Mobile" 
-            fill 
+          <Image
+            src="/brochure_cover.avif"
+            alt="Jigisha Hero Mobile"
+            fill
             sizes="(max-width: 639px) 100vw, 0vw"
             className="block sm:hidden object-cover object-[70%_center] opacity-50"
             priority
@@ -38,7 +38,7 @@ export default function HomeHero() {
         </div>
 
         {/* Existing gradient/pattern overlays */}
-        <div 
+        <div
           className="absolute inset-0 z-0 mix-blend-overlay"
           style={{
             backgroundImage: `
@@ -56,7 +56,7 @@ export default function HomeHero() {
         {/* Centered CTA Buttons inside the block */}
         <div className="relative z-10 flex flex-col sm:flex-row items-center gap-4 sm:gap-6 mt-auto mb-10">
           <Link
-            href="/events/jana-ojana"
+            href="/events/"
             className="
               inline-flex items-center justify-center gap-4 rounded-full border border-[#8B5CF6]/50 
               bg-[#0A002A] px-8 py-4 sm:px-10 sm:py-5

@@ -217,7 +217,7 @@ export default function EventCard({ event }: { event: EventDetail }) {
               className="flex-1 flex items-center justify-center gap-2 w-full py-3 px-4 rounded-full bg-[#513081] hover:bg-[#3d2462] text-white font-black tracking-wide text-[14px] border-2 border-[#252525] shadow-[4px_4px_0_0_#252525] hover:-translate-y-1 hover:shadow-[6px_6px_0_0_#252525] active:translate-y-0 active:shadow-[2px_2px_0_0_#252525] transition-all"
             >
               <UserCircle className="w-4 h-4" />
-              {event.id === "jana ojana" ? "Register" : "Register with Rallyo"}
+              {event.id === "fnb" ? "Register with Unstop" : event.id === "jana-ojana" ? "Register" : "Register with Rallyo"}
             </Link>
           )}
 
