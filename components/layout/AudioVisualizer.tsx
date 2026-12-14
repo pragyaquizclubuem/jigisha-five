@@ -9,13 +9,13 @@ export default function AudioVisualizer() {
   const { isPlaying, toggleAudio } = useAudio();
   const visualizerRef = useRef<HTMLButtonElement>(null);
   const barRefs = useRef<(HTMLDivElement | null)[]>([]);
+  
+  const [translate, setTranslate] = useState({ x: 0, y: 0 });
+  const [isHovered, setIsHovered] = useState(false);
 
   if (pathname.startsWith('/admin')) {
     return null;
   }
-  
-  const [translate, setTranslate] = useState({ x: 0, y: 0 });
-  const [isHovered, setIsHovered] = useState(false);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLButtonElement>) => {
     if (!visualizerRef.current) return;

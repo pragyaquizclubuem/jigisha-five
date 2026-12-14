@@ -23,7 +23,7 @@ const timelineEvents: TimelineEvent[] = [
       <div className="mt-6 rounded-2xl border-2 border-black bg-white p-6 shadow-[4px_4px_0_0_#252525]">
         <p className="text-black/80 font-medium">
           What started in a small classroom with just a few enthusiastic quizzers
-          eventually planted the seed for what would become Kolkata's premier quizzing festival.
+          eventually planted the seed for what would become Kolkata&apos;s premier quizzing festival.
         </p>
       </div>
     ),
@@ -71,7 +71,7 @@ const timelineEvents: TimelineEvent[] = [
     content: (
       <div className="mt-6 rounded-2xl border-2 border-black bg-[#F4D21F] p-6 shadow-[4px_4px_0_0_#252525]">
         <p className="text-[#252525] font-bold text-lg">
-          "The comeback is always stronger than the setback."
+          &ldquo;The comeback is always stronger than the setback.&rdquo;
         </p>
         <p className="text-[#252525]/80 text-sm mt-2 font-medium">
           — We introduced new hybrid formats and welcomed back our community.
@@ -140,8 +140,8 @@ export default function AboutTimeline() {
             <span className="text-[#513081] drop-shadow-[3px_3px_0_#252525] sm:drop-shadow-[4px_4px_0_#252525] tracking-wider">JOURNEY</span>
           </h2>
           <p className="text-sm sm:text-base md:text-lg lg:text-xl font-body max-w-2xl mx-auto text-[#252525] font-bold leading-relaxed">
-            From a small college quiz to one of Kolkata's premier quizzing destinations.
-            Here's a timeline of our growth over the years.
+            From a small college quiz to one of Kolkata&apos;s premier quizzing destinations.
+            Here&apos;s a timeline of our growth over the years.
           </p>
         </div>
 

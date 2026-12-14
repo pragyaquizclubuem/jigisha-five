@@ -1,16 +1,12 @@
 import PartnersPage from "@/components/pages/PartnersPage";
-import PageWrapper from "@/components/wrappers/PageWrapper";
+import { constructMetadata } from "@/constants/MetaData";
 
-export const metadata = {
-  title: "Partners | JIGISHA 5.0",
+export const metadata = constructMetadata({
+  title: "Partners",
   description:
-    "Our partner network is coming soon. JIGISHA 5.0 partners and collaborators.",
-};
+    "Explore the brands, media houses, institutions, and community partners who have collaborated with JIGISHA 5.0.",
+});
 
 export default function Page() {
-  return (
-  <PageWrapper>
-    <PartnersPage />
-  </PageWrapper>
-  );
+  return <PartnersPage />;
 }

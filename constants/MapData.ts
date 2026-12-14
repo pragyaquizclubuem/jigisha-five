@@ -23,7 +23,7 @@ export const mapData: MapSectionData = {
   locationAddress: "University Area, Plot No. III, B/5, New Town Road, Action Area III, Newtown, Kolkata, West Bengal 700160",
   supportingDescription: "JOIN US FOR AN UNFORGETTABLE CELEBRATION OF QUIZZING, CURIOSITY AND COMPETITION AT JIGISHA 5.0.",
   ctaText: "LOCATE THE VENUE",
-  locationUrl: "https://maps.app.goo.gl/AsneiTZtM9TQKfVv8",
+  locationUrl: "https://maps.app.goo.gl/P8vHVojHJhWLKXFNA",
   mapImage: {
     src: "/images/map_preview.png",
     alt: "Google Maps preview of University of Engineering and Management (UEM) Kolkata campus location in Newtown",

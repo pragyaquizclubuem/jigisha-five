@@ -91,6 +91,65 @@ const CustomHeader = ({
 
 const classes = ['VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
 
+const Loader = () => (
+  <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 animate-fade-in">
+    <div className="bg-[#FFEDE0] border-2 border-[#252525] rounded-[24px] p-8 flex flex-col items-center shadow-[8px_8px_0_0_#252525]">
+      <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#513081] mb-4"></div>
+      <p className="text-[#252525] font-bold uppercase tracking-wider text-sm">Submitting your registration...</p>
+      <p className="text-[#252525]/60 text-xs mt-1 font-semibold uppercase">Please wait a moment</p>
+    </div>
+  </div>
+);
+
+interface ModalsProps {
+  showGuidelines: boolean;
+  setShowGuidelines: (show: boolean) => void;
+  showTerms: boolean;
+  setShowTerms: (show: boolean) => void;
+}
+
+const Modals = ({ showGuidelines, setShowGuidelines, showTerms, setShowTerms }: ModalsProps) => (
+  <>
+    {showGuidelines && (
+      <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-[60] p-4 animate-fade-in" onClick={() => setShowGuidelines(false)}>
+        <div className="bg-[#FFEDE0] border-4 border-[#252525] rounded-2xl p-6 md:p-10 max-w-2xl w-full shadow-[8px_8px_0_0_#252525] max-h-[85vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
+          <div className="flex justify-between items-center mb-6">
+            <h3 className="text-2xl font-bold font-roboto-condensed text-[#513081] uppercase">Registration Guidelines</h3>
+            <button onClick={() => setShowGuidelines(false)} className="text-[#252525] hover:text-red-500 font-bold text-xl">&times;</button>
+          </div>
+          <div className="prose prose-sm text-[#252525]">
+            <p>1. Please ensure all details are filled correctly.</p>
+            <p>2. A valid school ID card is required for verification.</p>
+            <p>3. Age limits apply based on the class selected.</p>
+            <p>4. Teams must consist of students from the same school.</p>
+            <p>5. The decision of the quizmaster is final and binding.</p>
+            {/* Expand guidelines here as needed */}
+          </div>
+          <button onClick={() => setShowGuidelines(false)} className="mt-8 px-6 py-3 bg-[#513081] text-white font-bold uppercase text-sm rounded-xl border-2 border-black w-full shadow-[4px_4px_0_0_#000]">Close</button>
+        </div>
+      </div>
+    )}
+    {showTerms && (
+      <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-[60] p-4 animate-fade-in" onClick={() => setShowTerms(false)}>
+        <div className="bg-[#FFEDE0] border-4 border-[#252525] rounded-2xl p-6 md:p-10 max-w-2xl w-full shadow-[8px_8px_0_0_#252525] max-h-[85vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
+          <div className="flex justify-between items-center mb-6">
+            <h3 className="text-2xl font-bold font-roboto-condensed text-[#513081] uppercase">Terms &amp; Conditions</h3>
+            <button onClick={() => setShowTerms(false)} className="text-[#252525] hover:text-red-500 font-bold text-xl">&times;</button>
+          </div>
+          <div className="prose prose-sm text-[#252525]">
+            <p>By registering for Jana Ojana, you agree to the following terms and conditions:</p>
+            <p>1. You consent to the collection and use of your registration data for event management.</p>
+            <p>2. You agree to abide by the rules of the venue and the event coordinators.</p>
+            <p>3. Jigisha reserves the right to disqualify any participant found violating rules or providing false information.</p>
+            {/* Expand T&amp;C here as needed */}
+          </div>
+          <button onClick={() => setShowTerms(false)} className="mt-8 px-6 py-3 bg-[#513081] text-white font-bold uppercase text-sm rounded-xl border-2 border-black w-full shadow-[4px_4px_0_0_#000]">Close</button>
+        </div>
+      </div>
+    )}
+  </>
+);
+
 export default function RegistrationForm() {
   const [mode, setMode] = useState<'individual' | 'school'>('individual');
 
@@ -471,58 +530,6 @@ export default function RegistrationForm() {
 
   const handleBackFromThankYou = () => setShowThankYou(false);
 
-  const Loader = () => (
-    <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 animate-fade-in">
-      <div className="bg-[#FFEDE0] border-2 border-[#252525] rounded-[24px] p-8 flex flex-col items-center shadow-[8px_8px_0_0_#252525]">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#513081] mb-4"></div>
-        <p className="text-[#252525] font-bold uppercase tracking-wider text-sm">Submitting your registration...</p>
-        <p className="text-[#252525]/60 text-xs mt-1 font-semibold uppercase">Please wait a moment</p>
-      </div>
-    </div>
-  );
-
-  const Modals = () => (
-    <>
-      {showGuidelines && (
-        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-[60] p-4 animate-fade-in" onClick={() => setShowGuidelines(false)}>
-          <div className="bg-[#FFEDE0] border-4 border-[#252525] rounded-2xl p-6 md:p-10 max-w-2xl w-full shadow-[8px_8px_0_0_#252525] max-h-[85vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
-            <div className="flex justify-between items-center mb-6">
-              <h3 className="text-2xl font-bold font-roboto-condensed text-[#513081] uppercase">Registration Guidelines</h3>
-              <button onClick={() => setShowGuidelines(false)} className="text-[#252525] hover:text-red-500 font-bold text-xl">&times;</button>
-            </div>
-            <div className="prose prose-sm text-[#252525]">
-              <p>1. Please ensure all details are filled correctly.</p>
-              <p>2. A valid school ID card is required for verification.</p>
-              <p>3. Age limits apply based on the class selected.</p>
-              <p>4. Teams must consist of students from the same school.</p>
-              <p>5. The decision of the quizmaster is final and binding.</p>
-              {/* Expand guidelines here as needed */}
-            </div>
-            <button onClick={() => setShowGuidelines(false)} className="mt-8 px-6 py-3 bg-[#513081] text-white font-bold uppercase text-sm rounded-xl border-2 border-black w-full shadow-[4px_4px_0_0_#000]">Close</button>
-          </div>
-        </div>
-      )}
-      {showTerms && (
-        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-[60] p-4 animate-fade-in" onClick={() => setShowTerms(false)}>
-          <div className="bg-[#FFEDE0] border-4 border-[#252525] rounded-2xl p-6 md:p-10 max-w-2xl w-full shadow-[8px_8px_0_0_#252525] max-h-[85vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
-            <div className="flex justify-between items-center mb-6">
-              <h3 className="text-2xl font-bold font-roboto-condensed text-[#513081] uppercase">Terms & Conditions</h3>
-              <button onClick={() => setShowTerms(false)} className="text-[#252525] hover:text-red-500 font-bold text-xl">&times;</button>
-            </div>
-            <div className="prose prose-sm text-[#252525]">
-              <p>By registering for Jana Ojana, you agree to the following terms and conditions:</p>
-              <p>1. You consent to the collection and use of your registration data for event management.</p>
-              <p>2. You agree to abide by the rules of the venue and the event coordinators.</p>
-              <p>3. Jigisha reserves the right to disqualify any participant found violating rules or providing false information.</p>
-              {/* Expand T&C here as needed */}
-            </div>
-            <button onClick={() => setShowTerms(false)} className="mt-8 px-6 py-3 bg-[#513081] text-white font-bold uppercase text-sm rounded-xl border-2 border-black w-full shadow-[4px_4px_0_0_#000]">Close</button>
-          </div>
-        </div>
-      )}
-    </>
-  );
-
   if (showThankYou) {
     return (
       <ThankYou
@@ -536,7 +543,12 @@ export default function RegistrationForm() {
   return (
     <>
       {submitting && <Loader />}
-      <Modals />
+      <Modals
+        showGuidelines={showGuidelines}
+        setShowGuidelines={setShowGuidelines}
+        showTerms={showTerms}
+        setShowTerms={setShowTerms}
+      />
 
       {/* Registration Mode Toggle */}
       <div className="flex justify-center mb-10">
@@ -731,7 +743,7 @@ export default function RegistrationForm() {
             <p className="text-[10px] text-gray-500 font-semibold mb-2 leading-tight">
               Please upload a document from the school authority authorizing the teacher/contact person to register students on behalf of the school.
               <br/>
-              You can also combine multiple students' ID cards into a single document, and upload that.
+              You can also combine multiple students&apos; ID cards into a single document, and upload that.
             </p>
           )}
           <input
