@@ -16,7 +16,7 @@ export const contributorData: Contributor[] = [
   {
     name: "Mahulee Lahiri",
     role: "UI/UX Design & Visual Identity",
-    image: "/images/team/Mahulee.avif",
+    image: "/images/team/Mahul.avif",
     linkedin: "https://linkedin.com/in/mahuleelahiri",
     insta: "https://www.instagram.com/_mahuleelahiri",
     fb: "https://www.facebook.com/share/1Dn4FqPJiv/",
@@ -25,7 +25,7 @@ export const contributorData: Contributor[] = [
   {
     name: "Supriyo Mondal",
     role: "Frontend Development & Component Design",
-    image: "/images/team/Supriyo.avif",
+    image: "/images/team/Chief.avif",
     github: "https://github.com/supriyamondaldev",
     linkedin: "https://www.linkedin.com/in/supriya-mondal06",
     insta: "https://www.instagram.com/maisupriyohoon",
@@ -34,7 +34,7 @@ export const contributorData: Contributor[] = [
   {
     name: "Ritam Das Gupta",
     role: "Frontend Development & Component Design",
-    image: "/images/team/Ritam.avif",
+    image: "/images/team/RDG.avif",
     github: "https://github.com/ritamdg",
     linkedin: "https://www.linkedin.com/in/ritam-das-gupta-413877320?utm_source=share_via&utm_content=profile&utm_medium=member_android",
     insta: "https://www.instagram.com/__agantuk__05",

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { UEMLogo, PragyaLogo, IEMLogo } from "@/components/icons/Icons";
 import { navigationData } from "@/constants/NavigationData";
@@ -18,30 +18,39 @@ export default function Navbar() {
   const [showNavbarOverride, setShowNavbarOverride] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
   const lastScrollY = useRef(0);
+  const ticking = useRef(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      // If scroll is locked (e.g. mobile drawer navigation or banner modal is active), keep navbar visible
-      if (document.body.style.overflow === "hidden") {
-        setIsVisible(true);
-        return;
-      }
+      // Throttle scroll handler to reduce main thread work
+      if (ticking.current) return;
+      ticking.current = true;
 
-      const currentScrollY = window.scrollY;
-      const delta = currentScrollY - lastScrollY.current;
+      requestAnimationFrame(() => {
+        // If scroll is locked (e.g. mobile drawer navigation or banner modal is active), keep navbar visible
+        if (document.body.style.overflow === "hidden") {
+          setIsVisible(true);
+          ticking.current = false;
+          return;
+        }
 
-      if (currentScrollY <= 80) {
-        // Always reveal navbar near the top of the page (prevents iOS rubber-band hide bugs)
-        setIsVisible(true);
-      } else if (delta > 10) {
-        // Scrolling down - hide navbar
-        setIsVisible(false);
-      } else if (delta < -10) {
-        // Scrolling up - show navbar
-        setIsVisible(true);
-      }
+        const currentScrollY = window.scrollY;
+        const delta = currentScrollY - lastScrollY.current;
 
-      lastScrollY.current = currentScrollY;
+        if (currentScrollY <= 80) {
+          // Always reveal navbar near the top of the page (prevents iOS rubber-band hide bugs)
+          setIsVisible(true);
+        } else if (delta > 10) {
+          // Scrolling down - hide navbar
+          setIsVisible(false);
+        } else if (delta < -10) {
+          // Scrolling up - show navbar
+          setIsVisible(true);
+        }
+
+        lastScrollY.current = currentScrollY;
+        ticking.current = false;
+      });
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });

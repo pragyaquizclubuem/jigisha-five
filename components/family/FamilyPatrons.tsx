@@ -4,11 +4,18 @@ import SectionWrapper from "@/components/wrappers/SectionWrapper";
 import { HandDrawnStar } from "@/components/icons/Icons";
 import { familyData } from "@/constants/FamilyData";
 
-export default function FamilyPatrons() {
+interface FamilyPatronsProps {
+    className?: string;
+}
+
+// Mobile: 1 col, Tablet: 2 cols, Desktop: 4 cols
+// Prioritize only first 2 patrons (first row on mobile/tablet)
+const PRIORITY_COUNT = 2;
+
+export default function FamilyPatrons({ className }: FamilyPatronsProps) {
     return (
         <SectionWrapper
-            // className="py-16 md:py-24"
-            className="py-16 md:py-24 bg-transparent"
+            className={`py-16 md:py-24 bg-transparent ${className}`}
             contentClassName="px-6"
         >
             <div className="flex flex-col items-center text-center mb-10 md:mb-14">
@@ -24,7 +31,7 @@ export default function FamilyPatrons() {
             </div>
 
             <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
-                {familyData.patrons.map((patron) => (
+                {familyData.patrons.map((patron, index) => (
                     <li key={patron.name}>
                         <article className="group h-full flex flex-col items-center gap-4 rounded-3xl border-2 border-black bg-white/30 p-8 text-center shadow-[6px_6px_0_0_#252525] transition-transform duration-300 hover:-translate-y-2">
                             {patron.photo ? (
@@ -33,8 +40,14 @@ export default function FamilyPatrons() {
                                         src={patron.photo}
                                         alt={patron.name}
                                         fill
+                                        priority={index < PRIORITY_COUNT}
+                                        loading={index >= PRIORITY_COUNT ? "lazy" : undefined}
+                                        fetchPriority={index < PRIORITY_COUNT ? "high" : "low"}
+                                        decoding="async"
                                         sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 260px"
-                                        className="object-cover"
+                                        className="object-cover object-[center_top]"
+                                        placeholder="blur"
+                                        blurDataURL="data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADybWV0YQAAAAAAAAAoaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAG1pYXAAAAAAAAAAAAAAAQAAAQAAAAAAAAAAAAAAAQAAADQ="
                                     />
                                 </div>
                             ) : (

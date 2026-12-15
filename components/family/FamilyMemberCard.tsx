@@ -1,13 +1,10 @@
+"use client";
+
 import Image from "next/image";
+import { useState } from "react";
 import type { FamilyMember } from "@/constants/FamilyData";
 
 /** Deterministic card tints so a member always gets the same subtle colour. */
-// const cardThemes = [
-//     { tint: "bg-[#D7ABFF]/30", text: "text-[#252525]" },
-//     { tint: "bg-white/30", text: "text-[#513081]" },
-//     { tint: "bg-[#F4D21F]/25", text: "text-[#252525]" },
-//     { tint: "bg-[#EADDFF]/40", text: "text-[#252525]" },
-// ];
 const cardThemes = [
     { tint: "bg-[#F3DDEB]", text: "text-[#252525]" },
     { tint: "bg-[#FFF8F0]", text: "text-[#513081]" },
@@ -25,27 +22,47 @@ function getInitials(name: string): string {
 interface FamilyMemberCardProps {
     member: FamilyMember;
     index: number;
+    priority?: boolean;
 }
+
+// Minimal blur placeholder (1x1 transparent AVIF)
+const BLUR_DATA_URL = "data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADybWV0YQAAAAAAAAAoaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAG1pYXAAAAAAAAAAAAAAAQAAAQAAAAAAAAAAAAAAAQAAADQ=";
 
 export default function FamilyMemberCard({
     member,
     index,
+    priority = false,
 }: FamilyMemberCardProps) {
     const theme = cardThemes[index % cardThemes.length];
+    const [imageError, setImageError] = useState(false);
+
+    // Members whose photos are well-centered and don't need top positioning
+    const centeredMembers = ["Arunava Das", "Anadir Paul", "Rohit Dasgupta"];
+    // Members who need cover fill (e.g., smaller source images)
+    const coverFillMembers = ["Barshan Banerjee", "Supriyo Mondal"];
+    const useTopPosition = !centeredMembers.includes(member.name);
+    const useCoverFill = coverFillMembers.includes(member.name);
 
     return (
         <li>
             <article
                 className={`group h-full flex flex-col rounded-2xl border-2 border-black shadow-[4px_4px_0_0_#252525] transition-transform duration-300 hover:-translate-y-1.5 hover:rotate-[-1deg] ${theme.tint}`}
             >
-                {member.photo ? (
+                {member.photo && !imageError ? (
                     <div className="relative aspect-square overflow-hidden rounded-t-[14px] border-b-2 border-black bg-white/20">
                         <Image
                             src={member.photo}
                             alt={member.name}
                             fill
+                            priority={priority}
+                            loading={priority ? undefined : "lazy"}
+                            fetchPriority={priority ? "high" : "low"}
+                            decoding="async"
                             sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 220px"
-                            className="object-cover"
+                            className={`object-cover ${useCoverFill ? "scale-110" : ""} ${useTopPosition ? "object-[center_top]" : "object-center"}`}
+                            placeholder="blur"
+                            blurDataURL={BLUR_DATA_URL}
+                            onError={() => setImageError(true)}
                         />
                     </div>
                 ) : (

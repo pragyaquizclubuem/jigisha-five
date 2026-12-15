@@ -23,6 +23,7 @@ type BroadcastMessage =
 
 export function AudioProvider({ children }: { children: React.ReactNode }) {
   const [isPlaying, setIsPlaying] = useState(false);
+  const [audioInitialized, setAudioInitialized] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const tabIdRef = useRef<string>(`tab-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`);
   const broadcastChannelRef = useRef<BroadcastChannel | null>(null);
@@ -30,19 +31,15 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
   const isTabVisibleRef = useRef(true);
   const userPausedRef = useRef(false);
 
-  // Initialize audio element
-  useEffect(() => {
+  // Initialize audio element lazily on first user interaction
+  const initAudio = useCallback(() => {
+    if (audioInitialized || audioRef.current) return;
+    
     audioRef.current = new Audio('/bgaudio.mp3');
     audioRef.current.loop = true;
     audioRef.current.volume = 0.5;
-
-    return () => {
-      if (audioRef.current) {
-        audioRef.current.pause();
-        audioRef.current = null;
-      }
-    };
-  }, []);
+    setAudioInitialized(true);
+  }, [audioInitialized]);
 
   // Initialize Broadcast Channel for cross-tab communication
   useEffect(() => {
@@ -117,6 +114,8 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
   const claimPlayback = useCallback(() => {
     if (hasPlaybackClaimRef.current) return;
     
+    initAudio();
+    
     hasPlaybackClaimRef.current = true;
     broadcastChannelRef.current?.postMessage({ 
       type: 'CLAIM_PLAYBACK', 
@@ -125,7 +124,7 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
     
     // Actually play the audio
     playAudioInternal();
-  }, []);
+  }, [initAudio]);
 
   // Release playback rights (allow other tabs to play)
   const releasePlaybackClaim = useCallback(() => {
