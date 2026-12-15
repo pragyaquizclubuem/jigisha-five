@@ -26,20 +26,20 @@ export default function FamilyPage() {
                 className="pointer-events-none absolute inset-0 z-0 opacity-30"
                 style={{
                      backgroundImage: `
-                         linear-gradient(to right, rgba(0,0,0,0.10) 1px, transparent 1px),
-                         linear-gradient(to bottom, rgba(0,0,0,0.10) 1px, transparent 1px)
-                     `,
-                     backgroundSize: "40px 40px",
-                 }}
-             />
+                          linear-gradient(to right, rgba(0,0,0,0.10) 1px, transparent 1px),
+                          linear-gradient(to bottom, rgba(0,0,0,0.10) 1px, transparent 1px)
+                      `,
+                      backgroundSize: "40px 40px",
+                  }}
+            />
 
-             {/* Family page content */}
-             <div className="relative z-10">
-                 <FamilyHero />
-                 <FamilyPatrons />
-                 <FamilyMembers />
-             </div>
+            {/* Family page content */}
+            <div className="relative z-10">
+                <FamilyHero />
+                <FamilyPatrons className="cv-auto" />
+                <FamilyMembers className="cv-auto" />
+            </div>
 
-         </main>
-     );
+        </main>
+    );
 }

@@ -1,6 +1,62 @@
+"use client";
+
 import PageWrapper from "@/components/wrappers/PageWrapper";
+import { Freckle_Face, Fredoka, Sniglet, DM_Sans, Google_Sans_Flex } from "next/font/google";
+import { useEffect } from "react";
+
+const freckleFace = Freckle_Face({
+  variable: "--font-freckle-face",
+  weight: "400",
+  subsets: ["latin"],
+  display: "swap",
+  preload: false,
+});
+
+const fredoka = Fredoka({
+  variable: "--font-fredoka",
+  subsets: ["latin"],
+  display: "swap",
+  preload: false,
+});
+
+const sniglet = Sniglet({
+  variable: "--font-sniglet",
+  weight: ["400", "800"],
+  subsets: ["latin"],
+  display: "swap",
+  preload: false,
+});
+
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
+  subsets: ["latin"],
+  display: "swap",
+  preload: false,
+});
+
+const googleSansFlex = Google_Sans_Flex({
+  variable: "--font-google-sans-flex",
+  subsets: ["latin"],
+  display: "swap",
+  adjustFontFallback: false,
+  preload: false,
+});
 
 export default function FontsPage() {
+  // Apply font variables to document when this page mounts
+  useEffect(() => {
+    const root = document.documentElement;
+    root.style.setProperty("--font-freckle-face", freckleFace.variable);
+    root.style.setProperty("--font-fredoka", fredoka.variable);
+    root.style.setProperty("--font-sniglet", sniglet.variable);
+    root.style.setProperty("--font-dm-sans", dmSans.variable);
+    root.style.setProperty("--font-google-sans-flex", googleSansFlex.variable);
+    
+    return () => {
+      // Cleanup not strictly needed as other pages don't use these
+    };
+  }, []);
+
   return (
     <PageWrapper>
       <div className="flex-1 py-24 px-4 max-w-4xl mx-auto w-full">

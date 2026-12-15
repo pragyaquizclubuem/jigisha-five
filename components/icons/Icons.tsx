@@ -133,6 +133,7 @@ export function PragyaLogo({ className = "", width = 96, height = 91, priority =
       alt="Pragya — UEM Kolkata Quiz Club"
       className={`object-contain ${className}`}
       priority={priority}
+      decoding="async"
       style={style}
     />
   );
@@ -147,6 +148,7 @@ export function JigishaLogo({ className = "", width = 758, height = 212, priorit
       alt="Jigisha — Annual Quiz Festival"
       className={`object-contain ${className}`}
       priority={priority}
+      decoding="async"
       style={style}
     />
   );
@@ -161,6 +163,7 @@ export function UEMLogo({ className = "", width = 106, height = 77, priority = t
       alt="University of Engineering & Management"
       className={`object-contain ${className}`}
       priority={priority}
+      decoding="async"
 
     />
   );
@@ -175,6 +178,7 @@ export function IEMLogo({ className = "", width = 109, height = 79, priority = t
       alt="Institute of Engineering & Management"
       className={`object-contain ${className}`}
       priority={priority}
+      decoding="async"
 
     />
   );

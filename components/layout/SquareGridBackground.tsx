@@ -31,9 +31,6 @@ const SquareGridBackground: React.FC = () => {
 
   return (
     <>
-      {/* Injecting the CSS directly into the component. 
-        This keeps it perfectly modular and requires zero external CSS files.
-      */}
       <style dangerouslySetInnerHTML={{ __html: `
         .jigisha-bg-wrapper {
           position: fixed;
@@ -44,82 +41,72 @@ const SquareGridBackground: React.FC = () => {
           background-color: #FFEDE0;
           overflow: hidden;
           z-index: -1;
-          pointer-events: none; /* Prevents grid from stealing clicks */
+          pointer-events: none;
         }
 
-        /* Shared grid pattern logic */
         .jigisha-grid-ambient,
         .jigisha-grid-interactive {
           position: absolute;
           inset: 0;
           width: 100%;
           height: 100%;
-          /* Creates a 60x60 square grid */
           background-image: 
             linear-gradient(to right, rgba(0, 0, 0, 0.1) 1px, transparent 1px),
             linear-gradient(to bottom, rgba(0, 0, 0, 0.1) 1px, transparent 1px);
           background-size: 60px 60px;
         }
 
-        /* Ambient Layer: "Deep Breather" slow animation */
-        .jigisha-grid-ambient {
-          opacity: 0.45;
-          animation: ambientPulse 8s ease-in-out infinite alternate;
-          will-change: transform, opacity;
-        }
-
-        @keyframes ambientPulse {
-          0% { opacity: 0.35; transform: scale(0.95); }
-          100% { opacity: 0.65; transform: scale(1.05); }
-        }
-
-        /* Mobile specific: faster scale pulse and higher opacity values */
-        @media (hover: none), (pointer: coarse) {
+        /* Desktop: ambient animation + interactive layer */
+        @media (hover: hover) and (pointer: fine) {
           .jigisha-grid-ambient {
-            opacity: 1;
-            animation: mobileAmbientPulse 4s ease-in-out infinite alternate;
+            opacity: 0.45;
+            animation: ambientPulse 8s ease-in-out infinite alternate;
+            will-change: transform, opacity;
+          }
+          @keyframes ambientPulse {
+            0% { opacity: 0.35; transform: scale(0.95); }
+            100% { opacity: 0.65; transform: scale(1.05); }
+          }
+
+          .jigisha-grid-interactive {
+            background-image: 
+              linear-gradient(to right, rgba(0, 0, 0, 0.25) 1px, transparent 1px),
+              linear-gradient(to bottom, rgba(0, 0, 0, 0.25) 1px, transparent 1px);
+            mask-image: radial-gradient(
+              300px circle at var(--mouse-x, -1000px) var(--mouse-y, -1000px),
+              black 0%, transparent 100%
+            );
+            -webkit-mask-image: radial-gradient(
+              300px circle at var(--mouse-x, -1000px) var(--mouse-y, -1000px),
+              black 0%, transparent 100%
+            );
+            transition: mask-image 0.2s ease;
           }
         }
 
-        @keyframes mobileAmbientPulse {
-          0% { opacity: 0.45; transform: scale(0.92); }
-          100% { opacity: 1; transform: scale(1.08); }
-        }
-
-
-
-        /* Interactive Layer: Hover spotlight */
-        .jigisha-grid-interactive {
-          /* Slightly darker lines for the hover state */
-          background-image: 
-            linear-gradient(to right, rgba(0, 0, 0, 0.25) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(0, 0, 0, 0.25) 1px, transparent 1px);
-          
-          /* Hides layer entirely except for a circle at the mouse coordinates */
-          mask-image: radial-gradient(
-            300px circle at var(--mouse-x, -1000px) var(--mouse-y, -1000px),
-            black 0%,
-            transparent 100%
-          );
-          -webkit-mask-image: radial-gradient(
-            300px circle at var(--mouse-x, -1000px) var(--mouse-y, -1000px),
-            black 0%,
-            transparent 100%
-          );
-          
-          transition: mask-image 0.2s ease;
-          -webkit-transition: -webkit-mask-image 0.2s ease;
-        }
-
-        /* Disable the interactive layer entirely on mobile/touch devices */
+        /* Mobile: static grid, no animations, no interactive layer */
         @media (hover: none), (pointer: coarse) {
+          .jigisha-grid-ambient {
+            opacity: 0.3;
+            animation: none;
+          }
           .jigisha-grid-interactive {
             display: none;
           }
         }
+
+        /* Respect prefers-reduced-motion */
+        @media (prefers-reduced-motion: reduce) {
+          .jigisha-grid-ambient {
+            animation: none !important;
+            opacity: 0.3;
+          }
+          .jigisha-grid-interactive {
+            transition: none !important;
+          }
+        }
       `}} />
 
-      {/* The actual DOM structure */}
       <div className="jigisha-bg-wrapper" ref={containerRef} aria-hidden="true">
         <div className="jigisha-grid-ambient"></div>
         <div className="jigisha-grid-interactive"></div>
