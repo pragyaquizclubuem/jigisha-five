@@ -11,6 +11,11 @@ interface Book3DProps {
     priority?: boolean; // for hero book (above the fold)
     width?: number;
     height?: number;
+    /**
+     * If true, height is auto-calculated from width to match cover image aspect ratio (2:3)
+     * Set to false if you want to use explicit width/height
+     */
+    autoHeight?: boolean;
 }
 
 export default function Book3D({
@@ -19,8 +24,11 @@ export default function Book3D({
     coverColor = '#FFEDE0',
     priority = false,
     width = 225,
-    height = 350
+    height = 350,
+    autoHeight = true
 }: Book3DProps) {
+    // Cover image is 1066x1600 (2:3 ratio). Auto-calculate height to match.
+    const effectiveHeight = autoHeight ? Math.round(width * 1.5) : height;
     const hoverAudioRef = useRef<HTMLAudioElement | null>(null);
 
     return (
@@ -29,7 +37,7 @@ export default function Book3D({
                 className="relative group cursor-pointer text-center"
                 style={{
                     width: `${width}px`,
-                    height: `${height}px`,
+                    height: `${effectiveHeight}px`,
                     margin: '2.5%'
                 }}
                 onMouseEnter={() => {
