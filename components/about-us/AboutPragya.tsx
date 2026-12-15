@@ -50,10 +50,11 @@ export default function AboutPragya() {
               {/* Top layer with logo */}
               <div className="absolute inset-0 bg-white rounded-full border-2 border-black flex items-center justify-center p-6 overflow-hidden shadow-[5px_5px_0_0_#252525] hover:shadow-[8px_8px_0_0_#252525] hover:-translate-y-0.5 hover:translate-x-0.5 transition-all duration-500">
                 <Image
-                  src="/images/pragya.avif"
+                  src="/images/logo.avif"
                   alt="Pragya Logo"
                   width={400}
                   height={400}
+                  loading="eager"
                   className="object-contain hover:scale-102 transition-transform duration-700 drop-shadow-[0_3px_12px_rgba(81,48,129,0.2)]"
                 />
               </div>

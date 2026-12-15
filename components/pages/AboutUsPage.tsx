@@ -6,7 +6,7 @@ import AboutStats from "@/components/about-us/AboutStats";
 
 export default function AboutUsPage() {
   return (
-    <div className="relative flex-1 w-full flex flex-col min-h-screen">
+    <div className="relative flex-1 w-full flex flex-col min-h-screen overflow-x-hidden">
       {/* Global grid background - behind all sections */}
       <div
         className="absolute inset-0 z-0 pointer-events-none"

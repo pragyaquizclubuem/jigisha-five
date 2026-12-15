@@ -18,7 +18,7 @@ const timelineEvents: TimelineEvent[] = [
     year: "2022",
     title: "The Beginning",
     description:
-      "Pragya Quiz Club was formed at UEM Kolkata. The first-ever Jigisha quiz event was held with a handful of participants.",
+      "The first-ever Jigisha quiz event was held with a handful of participants.",
     content: (
       <div className="mt-6 rounded-2xl border-2 border-black bg-white p-6 shadow-[4px_4px_0_0_#252525]">
         <p className="text-black/80 font-medium">
@@ -52,12 +52,12 @@ const timelineEvents: TimelineEvent[] = [
     year: "2024",
     title: "Going Big",
     description:
-      "With a massive 3,000+ footfall, Jigisha 3.0 put UEM Kolkata on the national quizzing map. Multiple quiz-masters from the city were invited.",
+      "With a massive 3,000+ footfall, Jigisha 3.0 put UEM Kolkata on the national quizzing map. Many renowned figures from the city were invited.",
     content: (
       <div className="mt-6 overflow-hidden rounded-2xl border-2 border-black shadow-[4px_4px_0_0_#252525]">
         <div className="bg-[#252525] p-6 text-[#FFEDE0]">
           <div className="text-4xl font-bold font-roboto-condensed mb-2">3,000+</div>
-          <div className="text-sm uppercase tracking-widest opacity-80">Participants in 2019</div>
+          <div className="text-sm uppercase tracking-widest opacity-80">Participants in 2024</div>
         </div>
       </div>
     ),

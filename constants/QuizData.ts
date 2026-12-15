@@ -44,7 +44,7 @@ export const quizData = [
     id: "fnb-unstop",
     title: "FNB (Unstop)",
     image: "/images/hposter/fnb.avif",
-    tags: ["U-25", "MELA", "Online"],
+    tags: ["Open to all", "MELA", "Online"],
     description: "Lights, camera, action! Bring your A-game online for Friday Night Blockbuster, the ultimate MELA (Music, Entertainment, Literature, Arts) quiz. Compete on Unstop and claim the crown.",
     link: "/events/",
   },

@@ -34,7 +34,7 @@ export const aboutUsData = {
   stats: [
     {
       value: "5000+",
-      label: "Footfall",
+      label: "Expected Footfall",
     },
     {
       value: "₹75,000+",
