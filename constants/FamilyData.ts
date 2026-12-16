@@ -40,6 +40,11 @@ export const familyData = {
 
     patrons: [
         {
+            name: "Satyajit Chakraborty",
+            role: "Pro Vice Chancellor",
+            photo: "/images/team/Satyajit.avif",
+        },
+        {
             name: "Prof. Dr. Rajiv Ganguly",
             role: "Dean of Science",
             photo: "/images/team/rajib.avif",
@@ -116,6 +121,7 @@ export const familyData = {
         { name: "Simran Ghosh", photo: "/images/team/Simran.avif" },
         { name: "Souharda Seal", photo: "/images/team/Souharda.avif" },
         { name: "Anurag Roy", photo: "/images/team/Anurag.avif" },
+        { name: "Bappaditya Kuilya", photo: "/images/team/Bappadittyo.avif" },
     ] as FamilyMember[],
 };
 

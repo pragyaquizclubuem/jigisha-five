@@ -36,7 +36,7 @@ export default function EventPage() {
         >
           <h1 className="font-roboto-condensed text-6xl sm:text-7xl md:text-[100px] font-black uppercase tracking-tight mb-6">
             <span className="text-[#252525] drop-shadow-[4px_4px_0_rgba(217,0,255,0.4)] mr-4 tracking-wider">OUR</span> 
-            <span className="text-[#d900ff] drop-shadow-[4px_4px_0_#252525] tracking-wider">EVENTS</span>
+            <span className="text-[#513081] drop-shadow-[4px_4px_0_#252525] tracking-wider">EVENTS</span>
           </h1>
           <p className="text-base sm:text-lg md:text-xl font-body max-w-2xl mx-auto text-[#252525] font-bold leading-relaxed">
             Explore the flagship quizzes and thrilling events. Team up, step up, and conquer the ultimate arena!

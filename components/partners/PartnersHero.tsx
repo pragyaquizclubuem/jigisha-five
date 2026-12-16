@@ -22,7 +22,7 @@ export default function PartnersHero() {
         <h1 className="font-roboto-condensed text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black uppercase leading-[0.88] tracking-tight text-[#252525] mb-6">
           {partnersPageContent.headingPrefix}
           <br />
-          <span className="text-[#513081] drop-shadow-[4px_4px_0_rgba(217,0,255,0.3)]">
+          <span className="text-[#513081] drop-shadow-[4px_4px_0_rgba(0,0,0,0.3)]">
             {partnersPageContent.headingHighlight}
           </span>
         </h1>

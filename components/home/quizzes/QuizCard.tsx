@@ -15,7 +15,7 @@ interface QuizCardProps {
 
 export default function QuizCard({ quiz }: QuizCardProps) {
   return (
-    <div className="group flex flex-col justify-between rounded-[32px] border-2 border-[#252525] bg-[#FFEDE0] p-6 h-full transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[8px_8px_0_0_#252525]">
+    <div className="group flex flex-col justify-between rounded-[32px] border-2 border-[#513081] bg-[#FFEDE0] p-6 h-full transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[8px_8px_0_0_#513081]">
       {/* Top section: Title, Image Placeholder, Tags */}
       <div>
         {/* Quiz Title */}
@@ -25,7 +25,7 @@ export default function QuizCard({ quiz }: QuizCardProps) {
 
         {/* Cover Image Container */}
         {quiz.image ? (
-          <div className="relative w-full aspect-4/3 rounded-[24px] border-2 border-[#252525] overflow-hidden mb-5 bg-[#252525]">
+          <div className="relative w-full aspect-4/3 rounded-[24px] border-2 border-[#513081] overflow-hidden mb-5 bg-[#513081]">
             <Image
               src={quiz.image}
               alt={`${quiz.title} Poster`}
@@ -36,7 +36,7 @@ export default function QuizCard({ quiz }: QuizCardProps) {
           </div>
         ) : (
           <div
-            className="w-full aspect-4/3 rounded-[24px] border-2 border-[#252525] bg-[#252525] mb-5"
+            className="w-full aspect-4/3 rounded-[24px] border-2 border-[#513081] bg-[#513081] mb-5"
             role="img"
             aria-label={`Blank cover placeholder for ${quiz.title}`}
           />
@@ -67,14 +67,14 @@ export default function QuizCard({ quiz }: QuizCardProps) {
             href={quiz.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-2 block w-full text-center py-3 rounded-full border-2 border-[#252525] bg-[#513081] text-[#FFEDE0] font-bold uppercase tracking-wider text-sm transition-transform hover:-translate-y-0.5 hover:shadow-[4px_4px_0_0_#252525] active:translate-y-0 active:shadow-none focus:outline-none focus:ring-2 focus:ring-[#D7ABFF] focus:ring-offset-2"
+            className="mt-2 block w-full text-center py-3 rounded-full border-2 border-[#513081] bg-[#513081] text-[#FFEDE0] font-bold uppercase tracking-wider text-sm transition-transform hover:-translate-y-0.5 hover:shadow-[4px_4px_0_0_#513081] active:translate-y-0 active:shadow-none focus:outline-none focus:ring-2 focus:ring-[#D7ABFF] focus:ring-offset-2"
           >
             View Details
           </a>
         ) : (
           <button 
             disabled
-            className="mt-2 w-full py-3 rounded-full border-2 border-[#252525] bg-[#513081] text-[#FFEDE0] font-bold uppercase tracking-wider text-sm transition-transform hover:-translate-y-0.5 hover:shadow-[4px_4px_0_0_#252525] active:translate-y-0 active:shadow-none focus:outline-none focus:ring-2 focus:ring-[#D7ABFF] focus:ring-offset-2 opacity-60 cursor-not-allowed"
+            className="mt-2 w-full py-3 rounded-full border-2 border-[#513081] bg-[#513081] text-[#FFEDE0] font-bold uppercase tracking-wider text-sm transition-transform hover:-translate-y-0.5 hover:shadow-[4px_4px_0_0_#513081] active:translate-y-0 active:shadow-none focus:outline-none focus:ring-2 focus:ring-[#D7ABFF] focus:ring-offset-2 opacity-60 cursor-not-allowed"
           >
             Coming Soon
           </button>

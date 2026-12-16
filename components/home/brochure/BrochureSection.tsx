@@ -79,7 +79,7 @@ export default function BrochureSection() {
 
           {/* Brochure Preview Area (Right) */}
           <div className="w-full lg:w-5/12 min-h-[400px] lg:min-h-full flex items-center justify-center">
-            <Book3D coverImage="/brochure_cover.avif" pdfUrl={BROCHURE_URL} priority={true} width={340} height={480} />
+            <Book3D coverImage="/brochure_coverr.avif" pdfUrl={BROCHURE_URL} priority={true} width={340} height={480} />
           </div>
 
         </div>

@@ -65,16 +65,13 @@ const timelineEvents: TimelineEvent[] = [
   },
   {
     year: "2025",
-    title: "The Grand Return",
+    title: "Rising Legacy",
     description:
-      "After a pandemic-induced hiatus, Jigisha 4.0 returned stronger than ever with a record prize pool and participation from 50+ institutions.",
+      "With Jigisha 4.0, a new tradition was born as the festival celebrated Durga Puja for the very first time.",
     content: (
-      <div className="mt-6 rounded-2xl border-2 border-black bg-[#F4D21F] p-6 shadow-[4px_4px_0_0_#252525]">
-        <p className="text-[#252525] font-bold text-lg">
-          &ldquo;The comeback is always stronger than the setback.&rdquo;
-        </p>
-        <p className="text-[#252525]/80 text-sm mt-2 font-medium">
-          — We introduced new hybrid formats and welcomed back our community.
+      <div className="mt-6 rounded-2xl border-2 border-black bg-white p-6 shadow-[4px_4px_0_0_#252525]">
+        <p className="text-black/80 font-medium">
+          The roots grew deeper, the legacy rose higher.
         </p>
       </div>
     ),
@@ -82,24 +79,34 @@ const timelineEvents: TimelineEvent[] = [
   },
   {
     year: "2027",
-    title: "Jigisha 5.0",
+    title: "The Grand Return",
     description:
-      "The biggest edition yet. Jigisha 5.0 features 6 distinct quizzes, a prize pool exceeding ₹75,000, and an expected footfall of 5,000+.",
+      "After every challenge, every pause, and every setback, Jigisha came back stronger. Jigisha 5.0 stands as a testament to that spirit, featuring 6 distinct quizzes, a prize pool exceeding ₹75,000, and an expected footfall of 5,000+.",
     content: (
-      <div className="mt-6 rounded-2xl border-2 border-black bg-[#EADDFF] shadow-[4px_4px_0_0_#252525] overflow-hidden">
-        <div className="bg-[#513081] p-4 text-white flex items-center justify-between border-b-2 border-black">
-          <h4 className="font-bold text-xl md:text-2xl font-roboto-condensed uppercase tracking-wide">Prize Pool</h4>
-          <div className="bg-[#F4D21F] text-black px-3 py-1 rounded-full font-bold text-xs uppercase tracking-wider">Record Breaking</div>
-        </div>
-        <div className="p-6 md:p-8 flex flex-col items-center justify-center text-center">
-          <div className="text-5xl md:text-7xl font-bold font-roboto-condensed text-[#252525] drop-shadow-sm">
-            ₹75,000<span className="text-[#513081]">+</span>
-          </div>
-          <p className="text-base md:text-lg text-black/80 font-bold uppercase tracking-[0.2em] mt-4">
-            The stakes have never been higher
+      <>
+        <div className="mt-6 rounded-2xl border-2 border-black bg-[#F4D21F] p-6 shadow-[4px_4px_0_0_#252525]">
+          <p className="text-[#252525] font-bold text-lg">
+            &ldquo;The comeback is always stronger than the setback.&rdquo;
+          </p>
+          <p className="text-[#252525]/80 text-sm mt-2 font-medium">
+            — We introduced Jigisha's first ever winter edition, marking a new chapter in our growing legacy.
           </p>
         </div>
-      </div>
+        <div className="mt-6 rounded-2xl border-2 border-black bg-[#EADDFF] shadow-[4px_4px_0_0_#252525] overflow-hidden">
+          <div className="bg-[#513081] p-4 text-white flex items-center justify-between border-b-2 border-black">
+            <h4 className="font-bold text-xl md:text-2xl font-roboto-condensed uppercase tracking-wide">Prize Pool</h4>
+            <div className="bg-[#F4D21F] text-black px-3 py-1 rounded-full font-bold text-xs uppercase tracking-wider">Record Breaking</div>
+          </div>
+          <div className="p-6 md:p-8 flex flex-col items-center justify-center text-center">
+            <div className="text-5xl md:text-7xl font-bold font-roboto-condensed text-[#252525] drop-shadow-sm">
+              ₹75,000<span className="text-[#513081]">+</span>
+            </div>
+            <p className="text-base md:text-lg text-black/80 font-bold uppercase tracking-[0.2em] mt-4">
+              The stakes have never been higher
+            </p>
+          </div>
+        </div>
+      </>
     ),
     images: ["/images/gallery/neon_sign.png"],
   },
