@@ -11,7 +11,7 @@ export default function HomeHero() {
       <section
         className="
           w-full relative overflow-hidden bg-[#0C0020] border-b-2 border-black 
-          flex flex-col items-center justify-center px-6 py-16
+          flex flex-col items-center justify-center px-6
           min-h-[calc(100dvh-84px)] xl:min-h-[calc(100dvh-140px)]
         "
       >
@@ -28,11 +28,11 @@ export default function HomeHero() {
           />
           {/* Mobile Image 9:16 (Temporarily using desktop image until jigisha-mobile.avif is available) */}
           <Image
-            src="/brochure_cover.avif"
+            src="/brochure_coverr.avif"
             alt="Jigisha Hero Mobile"
             fill
             sizes="(max-width: 639px) 100vw, 0vw"
-            className="block sm:hidden object-cover object-[70%_center] opacity-50"
+            className="block sm:hidden object-cover object-center opacity-50"
             priority
           />
         </div>

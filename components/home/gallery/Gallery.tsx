@@ -77,7 +77,7 @@ export default function Gallery() {
                 </div>
 
                 {/* Decorative Cloud right */}
-                <PhotoCloudIcon className="h-8 w-8 text-[#513081] md:h-10 md:w-10" />
+                <PhotoCloudIcon className="h-8 w-8 text-[#513081] md:h-10 md:w-10 flex-shrink-0" />
 
                 {/* Star sparkles right */}
                 <div className="absolute -right-8 -bottom-3 text-[#F4D21F] animate-pulse hidden sm:block">
