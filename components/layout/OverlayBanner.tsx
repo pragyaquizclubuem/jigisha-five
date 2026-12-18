@@ -5,13 +5,26 @@ import Image from 'next/image';
 import { useAudio } from './AudioContext';
 import { usePathname } from 'next/navigation';
 
+const STORAGE_KEY = 'jigisha_overlay_seen';
+
 export default function OverlayBanner() {
   const pathname = usePathname();
-  const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(false); // Default to false, will be set to true only on first visit
   const { playAudio } = useAudio();
 
   const [imageFailed, setImageFailed] = useState(false);
   const [showHint, setShowHint] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  // Check sessionStorage on mount to determine if we should show the banner
+  useEffect(() => {
+    setMounted(true);
+    const hasSeen = sessionStorage.getItem(STORAGE_KEY);
+    if (!hasSeen && pathname === '/') {
+      setIsOpen(true);
+      sessionStorage.setItem(STORAGE_KEY, 'true');
+    }
+  }, [pathname]);
 
   const handleClose = useCallback(() => {
     setIsOpen(false);
@@ -53,6 +66,8 @@ export default function OverlayBanner() {
     }
   }, [isOpen, pathname]);
 
+  // Don't render anything until mounted (to avoid hydration mismatch)
+  if (!mounted) return null;
   if (pathname !== '/') return null;
   if (!isOpen) return null;
 

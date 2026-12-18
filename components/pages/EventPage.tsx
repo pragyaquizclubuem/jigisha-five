@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import PageWrapper from "@/components/wrappers/PageWrapper";
 import EventCard from "@/components/events/card/EventCard";
 import { eventData } from "@/constants/eventData";
@@ -24,6 +25,20 @@ export default function EventPage() {
       transition: { type: "spring", stiffness: 100, damping: 15 }
     },
   };
+
+  // Auto-scroll to event based on URL hash
+  useEffect(() => {
+    const hash = window.location.hash.slice(1); // Remove '#'
+    if (hash) {
+      const element = document.getElementById(hash);
+      if (element) {
+        // Small delay to ensure the page is fully rendered
+        setTimeout(() => {
+          element.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 100);
+      }
+    }
+  }, []);
 
   return (
     <PageWrapper>
@@ -50,7 +65,7 @@ export default function EventPage() {
           className="max-w-[1200px] w-full mx-auto flex flex-col gap-10"
         >
           {eventData.map((event) => (
-            <motion.div key={event.id} variants={itemVariants} className="flex w-full">
+            <motion.div key={event.id} variants={itemVariants} id={event.id} className="flex w-full">
               <EventCard event={event} />
             </motion.div>
           ))}

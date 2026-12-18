@@ -40,7 +40,7 @@ export const familyData = {
 
     patrons: [
         {
-            name: "Satyajit Chakraborty",
+            name: "Prof. Dr. Satyajit Chakraborty",
             role: "Pro Vice Chancellor",
             photo: "/images/team/Satyajit.avif",
         },
