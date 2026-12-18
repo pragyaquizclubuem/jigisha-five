@@ -65,8 +65,6 @@ export default function QuizCard({ quiz }: QuizCardProps) {
         {quiz.link ? (
           <a
             href={quiz.link}
-            target="_blank"
-            rel="noopener noreferrer"
             className="mt-2 block w-full text-center py-3 rounded-full border-2 border-[#513081] bg-[#513081] text-[#FFEDE0] font-bold uppercase tracking-wider text-sm transition-transform hover:-translate-y-0.5 hover:shadow-[4px_4px_0_0_#513081] active:translate-y-0 active:shadow-none focus:outline-none focus:ring-2 focus:ring-[#D7ABFF] focus:ring-offset-2"
           >
             View Details
